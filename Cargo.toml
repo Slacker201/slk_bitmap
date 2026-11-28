@@ -7,3 +7,10 @@ license = "MIT"
 repository = "https://github.com/Slacker201/slk_bitmap"
 
 [dependencies]
+syn = {version = "3.0.10", optional = true}
+quote = { version = "1.0.47", optional = true}
+proc-macro2 = {version = "1.0.107", optional = true}
+
+[features]
+default = []
+syn = ["dep:syn", "dep:quote", "dep:proc-macro2"]
