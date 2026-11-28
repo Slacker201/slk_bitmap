@@ -2,5 +2,7 @@
 name = "slk_bitmap"
 version = "0.1.0"
 edition = "2024"
+description = "A small bitmap crate for slackers_units"
+license = "MIT"
 
 [dependencies]
