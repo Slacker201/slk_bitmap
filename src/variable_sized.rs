@@ -57,7 +57,7 @@ impl ToTokens for VariableSizeBitmap {
         let path = &self.bitmap_obj_path;
 
         tokens.extend(quote! {
-            {
+            const {
                 let bytes = [
                     #(
                         #bytes,
