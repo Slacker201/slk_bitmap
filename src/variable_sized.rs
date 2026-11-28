@@ -38,6 +38,17 @@ impl VariableSizeBitmap {
             (self.data[arr_idx] & 1 << offset) != 0
         }
     }
+
+    pub fn clear(&mut self, idx: usize) {
+        self.resize_if_needed(idx + 1);
+        let offset = idx % 8;
+        let arr_idx = idx / 8;
+        self.data[arr_idx] &= !(1 << offset);
+    }
+
+    pub fn set_size(&mut self, size: usize) {
+        self.resize_if_needed(size);
+    }
 }
 
 impl ToTokens for VariableSizeBitmap {
