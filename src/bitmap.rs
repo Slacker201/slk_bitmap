@@ -1,4 +1,3 @@
-
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
 pub struct Bitmap<const N: usize> {
     data: [u8; N],
@@ -6,10 +5,8 @@ pub struct Bitmap<const N: usize> {
 
 impl<const N: usize> Bitmap<N> {
     #[inline]
-    pub const fn new() -> Self {
-        Self {
-            data: [0; N],
-        }
+    pub const fn new(data: [u8; N]) -> Self {
+        Self { data }
     }
     /// Panics if out of range
     #[inline]
@@ -46,7 +43,7 @@ impl<const N: usize> Bitmap<N> {
     }
 
     /// Does not panic
-    /// 
+    ///
     /// Returns true if self & other != 0
     #[inline]
     pub const fn contains(&self, other: &Self) -> bool {
@@ -80,7 +77,7 @@ impl<const N: usize> core::ops::BitAnd for Bitmap<N> {
 
     fn bitand(self, rhs: Self) -> Self::Output {
         let mut idx = 0;
-        let mut map = Self::new();
+        let mut map = Self::default();
         loop {
             if idx == N {
                 break map;
@@ -96,7 +93,7 @@ impl<const N: usize> core::ops::BitOr for Bitmap<N> {
 
     fn bitor(self, rhs: Self) -> Self::Output {
         let mut idx = 0;
-        let mut map = Self::new();
+        let mut map = Self::default();
         loop {
             if idx == N {
                 break map;
@@ -133,6 +130,12 @@ impl<const N: usize> core::ops::BitOrAssign for Bitmap<N> {
     }
 }
 
+impl<const N: usize> Default for Bitmap<N> {
+    fn default() -> Self {
+        Self { data: [0; N] }
+    }
+}
+
 macro_rules! gen_copy {
     ($($value: literal,)*) => {
         $(
@@ -141,6 +144,6 @@ macro_rules! gen_copy {
     };
 }
 
-gen_copy!{
+gen_copy! {
     0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,
 }
