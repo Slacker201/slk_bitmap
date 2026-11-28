@@ -1,7 +1,7 @@
 use proc_macro2::TokenStream;
 use quote::{ToTokens, quote};
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct VariableSizeBitmap {
     data: Vec<u8>,
     bitmap_obj_path: TokenStream,

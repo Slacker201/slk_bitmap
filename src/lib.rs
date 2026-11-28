@@ -2,9 +2,9 @@ mod bitmap;
 pub use bitmap::Bitmap;
 
 #[cfg(feature = "syn")]
-mod to_tokens;
+mod variable_sized;
 #[cfg(feature = "syn")]
-pub use to_tokens::VariableSizeBitmap;
+pub use variable_sized::VariableSizeBitmap;
 
 #[test]
 fn test() {
